@@ -1,10 +1,432 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>My CI/CD Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS DevOps CI/CD Pipeline</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    background: #111c32;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263550;
+}
+
+header h2 {
+    color: #38bdf8;
+}
+
+header span {
+    color: #94a3b8;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.stage {
+    background: #17243b;
+    border: 1px solid #334766;
+    border-radius: 14px;
+    width: 175px;
+    min-height: 180px;
+    padding: 25px 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stage:hover {
+    transform: translateY(-7px);
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px #0ea5e944;
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.stage h3 {
+    margin-bottom: 10px;
+    color: #38bdf8;
+}
+
+.stage p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.arrow {
+    font-size: 30px;
+    color: #38bdf8;
+}
+
+.controls {
+    text-align: center;
+    margin: 45px 0;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 8px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.status-box {
+    background: #17243b;
+    border: 1px solid #334766;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.status-box h2 {
+    margin-bottom: 15px;
+}
+
+.progress-bg {
+    height: 12px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #22c55e;
+    transition: width 0.6s;
+}
+
+#status {
+    margin-top: 15px;
+    color: #38bdf8;
+}
+
+.details {
+    margin-top: 55px;
+}
+
+.details h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.detail {
+    background: #17243b;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #334766;
+}
+
+.detail h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.detail p {
+    color: #94a3b8;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background: #111c32;
+    color: #94a3b8;
+}
+
+.active {
+    border-color: #22c55e;
+    box-shadow: 0 0 18px #22c55e55;
+}
+
+@media(max-width: 700px) {
+    .pipeline {
+        flex-direction: column;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    .stage {
+        width: 90%;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <h1>Hello from AWS CI/CD Pipeline!</h1>
+
+<header>
+    <h2>DevOps Pipeline</h2>
+    <span>AWS | CI/CD Automation</span>
+</header>
+
+<section class="hero">
+    <h1>Automated <span>CI/CD Pipeline</span></h1>
+    <p>
+        AWS to Jenkins to SonarQube to Jenkins to Docker
+        <br>
+        Continuous Integration and Continuous Deployment
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="pipeline">
+
+        <div class="stage" id="stage0">
+            <div class="icon">☁️</div>
+            <h3>AWS</h3>
+            <p>Source Code Repository<br>Cloud Infrastructure</p>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="stage" id="stage1">
+            <div class="icon">⚙️</div>
+            <h3>Jenkins</h3>
+            <p>Source Checkout<br>Build Application</p>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="stage" id="stage2">
+            <div class="icon">🔍</div>
+            <h3>SonarQube</h3>
+            <p>Code Quality<br>Security Analysis</p>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="stage" id="stage3">
+            <div class="icon">🚀</div>
+            <h3>Jenkins</h3>
+            <p>Quality Gate<br>Deployment Pipeline</p>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="stage" id="stage4">
+            <div class="icon">🐳</div>
+            <h3>Docker</h3>
+            <p>Docker Image<br>Container Deployment</p>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="startPipeline()">▶ Start Pipeline</button>
+        <button onclick="resetPipeline()">↻ Reset</button>
+    </div>
+
+    <div class="status-box">
+        <h2>Pipeline Execution Status</h2>
+
+        <div class="progress-bg">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <p id="status">Waiting to start pipeline...</p>
+    </div>
+
+    <section class="details">
+        <h2>Pipeline Components</h2>
+
+        <div class="detail-grid">
+
+            <div class="detail">
+                <h3>☁️ AWS</h3>
+                <p>
+                    AWS provides cloud infrastructure.
+                    Source code can be stored in CodeCommit
+                    or another Git repository, with Jenkins
+                    running on EC2.
+                </p>
+            </div>
+
+            <div class="detail">
+                <h3>⚙️ Jenkins</h3>
+                <p>
+                    Jenkins automates source code checkout,
+                    application compilation, testing and
+                    CI/CD pipeline execution.
+                </p>
+            </div>
+
+            <div class="detail">
+                <h3>🔍 SonarQube</h3>
+                <p>
+                    SonarQube analyzes source code for
+                    bugs, vulnerabilities and code smells.
+                    Quality Gate controls pipeline progression.
+                </p>
+            </div>
+
+            <div class="detail">
+                <h3>🚀 Jenkins Deployment</h3>
+                <p>
+                    Jenkins continues the pipeline after
+                    quality gate approval and executes
+                    Docker build and deployment stages.
+                </p>
+            </div>
+
+            <div class="detail">
+                <h3>🐳 Docker</h3>
+                <p>
+                    Docker packages the application and
+                    its dependencies into an image.
+                    Containers provide a consistent runtime.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 DevOps CI/CD Pipeline | AWS + Jenkins + SonarQube + Docker</p>
+</footer>
+
+<script>
+let currentStage = 0;
+let timer = null;
+
+const messages = [
+    "AWS: Retrieving source code...",
+    "Jenkins: Building application...",
+    "SonarQube: Analyzing code quality...",
+    "Jenkins: Quality Gate passed. Preparing deployment...",
+    "Docker: Building image and deploying container...",
+    "Pipeline completed successfully!"
+];
+
+function startPipeline() {
+
+    if (timer) return;
+
+    if (currentStage === 5) resetPipeline();
+
+    runStage();
+}
+
+function runStage() {
+
+    if (currentStage >= 5) {
+        document.getElementById("status").innerText =
+            messages[5];
+
+        document.getElementById("progress").style.width = "100%";
+        timer = null;
+        return;
+    }
+
+    document.getElementById("status").innerText =
+        messages[currentStage];
+
+    document.getElementById("stage" + currentStage)
+        .classList.add("active");
+
+    document.getElementById("progress").style.width =
+        ((currentStage + 1) * 20) + "%";
+
+    currentStage++;
+
+    timer = setTimeout(() => {
+        timer = null;
+        runStage();
+    }, 1500);
+}
+
+function resetPipeline() {
+
+    if (timer) clearTimeout(timer);
+    timer = null;
+
+    currentStage = 0;
+
+    for (let i = 0; i < 5; i++) {
+        document.getElementById("stage" + i)
+            .classList.remove("active");
+    }
+
+    document.getElementById("progress").style.width = "0%";
+
+    document.getElementById("status").innerText =
+        "Waiting to start pipeline...";
+}
+</script>
+
 </body>
 </html>
